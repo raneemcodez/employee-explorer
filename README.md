@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# Employee Explorer
+
+**Author:** Raneem Mohammad Alrefaie
+
+Employee Explorer is a Next.js application built to explore different data-fetching approaches using Server Components and Client Components.
+
+The dashboard displays an employee profile, loads a recent posts preview independently, and allows users to fetch and explore posts on demand.
+
+## Features
+
+- **Employee Profile:** Fetches and displays an employee's name, email, and company using a Server Component.
+- **Recent Posts Preview:** Fetches up to three posts on the server and uses a focused Suspense boundary to handle its loading state independently.
+- **Posts Explorer:** A Client Component that fetches posts only when the user clicks the Fetch Posts button.
+- **Loading States:** Provides feedback while requests are in progress.
+- **Error Handling:** Uses a custom `ApiError` class to handle HTTP errors and preserve their status codes.
+- **Empty State:** Displays a clear message when the API returns an empty array.
+- **Retry:** Allows users to retry after a failed request.
+
+## Demo Scenarios
+
+The Posts Explorer includes four scenarios that can be selected from the scenario dropdown:
+
+| Scenario | Behavior |
+|---|---|
+| Success | Fetches real posts from JSONPlaceholder. |
+| Slow | Adds an artificial 7-second delay before fetching real posts. |
+| HTTP Error | Simulates an HTTP 503 Service Unavailable response locally. |
+| Empty | Simulates a successful HTTP 200 response containing an empty array. |
+
+The user must click **Fetch Posts** to start the request. The scenario selector does not fetch data automatically.
+
+The Recent Posts Preview also includes an intentional 2-second delay so its Suspense loading fallback can be observed.
+
+## Tech Stack
+
+- Next.js 16.4.6
+- React
+- TypeScript
+- CSS
+- JSONPlaceholder API
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git assignment-3-maya-interview
+cd employee-explorer
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run ESLint:
 
-## Learn More
+```bash
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+Build the application:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Manual testing results and screenshots are documented in:
 
-## Deploy on Vercel
+- `docs/TESTING.md`
+- `docs/screenshots/`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Documentation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Additional explanations and testing evidence are available in the `docs/` directory:
+
+- `docs/INTERVIEW.md` – Initial predictions, technical explanations, and AI assistance disclosure.
+- `docs/TESTING.md` – Manual testing results and outcomes.
+
+## Limitations
+
+- The application uses the public JSONPlaceholder API, which provides sample data rather than a real employee management backend.
+- The HTTP Error and Empty scenarios use locally simulated responses. They do not represent actual error or empty responses returned by JSONPlaceholder.
+- The Slow scenario uses an artificial 7-second delay for demonstration purposes.
+- The Recent Posts Preview uses an artificial 2-second delay to make its loading state observable.
+- The application does not include authentication, a database, or persistent user data.

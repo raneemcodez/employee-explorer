@@ -39,7 +39,7 @@ export default function PostsExplorer() {
                 });
             } else {
                 if (scenario === "slow") {
-                    await new Promise((resolve) => setTimeout(resolve, 7000));
+                    await new Promise((resolve) => setTimeout(resolve, 3000));
                 }
 
                 response = await fetch("https://jsonplaceholder.typicode.com/posts?userId=1");
